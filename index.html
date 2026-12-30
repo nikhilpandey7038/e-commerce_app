@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kala Desk — curated studio essentials, stationery, deskware, and lighting. Interactive mini e-commerce storefront with dynamic catalog, localStorage cart, and demo checkout preview." />
+  <title>Kala Desk — Curated Studio Essentials</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#catalogue" class="skip-link">Skip to catalogue</a>
+
+  <!-- Announcement Strip -->
+  <div class="announcement-bar" role="note">
+    <span>Free delivery on orders of <strong>₹150+</strong></span>
+    <span class="dot" aria-hidden="true">•</span>
+    <span>Use code <strong>INTERN10</strong> for 10% off orders ₹1,000+</span>
+    <span class="dot" aria-hidden="true">•</span>
+    <span>Demo storefront — no real payments</span>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Kala Desk Home">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span class="brand-text">
+          <strong>Kala Desk</strong>
+          <small>Studio Essentials</small>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#catalogue">Catalogue</a>
+        <a href="#cart-section">Your Cart</a>
+        <button type="button" class="cart-pill-btn" id="header-cart-btn" aria-label="Scroll to shopping cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="cart-pill-label">Cart</span>
+          <span class="cart-count-badge" id="header-cart-count" aria-live="polite">0</span>
+          <span class="cart-pill-total" id="header-cart-total">₹0.00</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Small-Batch Workspace Goods</p>
+          <h1>Calm tools for <em>focused</em> everyday work.</h1>
+          <p class="hero-subtitle">
+            Explore 12 tactile desk accessories, notebooks, lighting pieces, and daily carry items—rendered dynamically from JavaScript with a live persistent shopping cart.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalogue" class="btn btn-primary">Shop Catalogue</a>
+            <a href="#cart-section" class="btn btn-ghost">View Cart (<span id="hero-cart-count">0</span>)</a>
+          </div>
+        </div>
+
+        <aside class="hero-stats" aria-label="Store highlights">
+          <div class="stat-card">
+            <span class="stat-value">12</span>
+            <span class="stat-label">Curated Items</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">₹150</span>
+            <span class="stat-label">Free Delivery</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">10%</span>
+            <span class="stat-label">Code INTERN10</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">100%</span>
+            <span class="stat-label">Demo Checkout</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Catalogue Section -->
+    <section class="catalogue-section" id="catalogue" aria-labelledby="catalogue-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Catalogue</p>
+            <h2 id="catalogue-heading">Studio Collection</h2>
+          </div>
+          <p class="result-count" id="result-count" aria-live="polite">Showing 12 of 12 items</p>
+        </div>
+
+        <!-- Controls: Filter Pills, Search, Sort -->
+        <div class="controls-bar">
+          <div class="filter-pills" id="category-filters" role="group" aria-label="Filter products by category">
+            <!-- Rendered dynamically from JS -->
+          </div>
+
+          <div class="controls-right">
+            <label class="search-wrap" aria-label="Search products">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                type="search"
+                id="search-input"
+                placeholder="Search items..."
+                autocomplete="off"
+              />
+            </label>
+
+            <label class="sort-wrap">
+              <span class="sr-only">Sort products</span>
+              <select id="sort-select" aria-label="Sort products">
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name-asc">Name: A to Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="product-grid" aria-live="polite">
+          <!-- Dynamically rendered from PRODUCTS array in js/data.js -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div class="empty-search" id="empty-search" hidden>
+          <p>No products matched your search or filter.</p>
+          <button type="button" class="btn btn-ghost" id="reset-filters-btn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shopping Cart Section -->
+    <section class="cart-section" id="cart-section" aria-labelledby="cart-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Your Bag</p>
+            <h2 id="cart-heading">Shopping Cart</h2>
+          </div>
+          <button type="button" class="btn-text-danger" id="clear-cart-btn" hidden>
+            Clear Cart
+          </button>
+        </div>
+
+        <div class="cart-layout">
+          <!-- Cart Table Column -->
+          <div class="cart-table-panel">
+            <!-- Empty Cart State -->
+            <div class="empty-cart" id="empty-cart">
+              <div class="empty-cart-icon" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                  <path d="M3 6h18" />
+                  <path d="M16 10a4 4 0 0 1-8 0" />
+                </svg>
+              </div>
+              <h3>Your cart is currently empty</h3>
+              <p>Add a few desk essentials from the catalogue above to calculate totals and preview checkout.</p>
+              <a href="#catalogue" class="btn btn-primary">Browse Catalogue</a>
+            </div>
+
+            <!-- Cart Table -->
+            <div class="cart-table-wrap" id="cart-table-wrap" hidden>
+              <table class="cart-table" aria-label="Shopping cart items">
+                <thead>
+                  <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col" class="num-col">Unit Price</th>
+                    <th scope="col" class="qty-col">Quantity</th>
+                    <th scope="col" class="num-col">Line Total</th>
+                    <th scope="col" class="action-col"><span class="sr-only">Remove</span></th>
+                  </tr>
+                </thead>
+                <tbody id="cart-tbody">
+                  <!-- Dynamically rendered rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Summary Card Column -->
+          <aside class="summary-card" aria-labelledby="summary-heading">
+            <h3 id="summary-heading">Order Summary</h3>
+
+            <!-- Free Delivery Progress -->
+            <div class="delivery-progress" id="delivery-progress-box">
+              <p class="delivery-progress-text" id="delivery-progress-text">
+                Add items worth <strong>₹150.00</strong> for free delivery.
+              </p>
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="delivery-progressbar">
+                <div class="progress-fill" id="delivery-progress-fill" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <!-- Promo Code Form -->
+            <form class="promo-form" id="promo-form" novalidate>
+              <label for="promo-input" class="promo-label">Promo Code <span class="muted">(optional)</span></label>
+              <div class="promo-row">
+                <input
+                  type="text"
+                  id="promo-input"
+                  placeholder="Try INTERN10"
+                  autocomplete="off"
+                  maxlength="20"
+                />
+                <button type="submit" class="btn btn-secondary" id="apply-promo-btn">Apply</button>
+              </div>
+              <p class="promo-feedback" id="promo-feedback" aria-live="polite"></p>
+              <div class="promo-chip" id="active-promo-chip" hidden>
+                <span id="active-promo-text">INTERN10 applied</span>
+                <button type="button" id="remove-promo-btn" aria-label="Remove promo code">×</button>
+              </div>
+            </form>
+
+            <!-- Totals Breakdown -->
+            <dl class="totals-list">
+              <div class="totals-row">
+                <dt>Items</dt>
+                <dd id="summary-item-count">0</dd>
+              </div>
+              <div class="totals-row">
+                <dt>Subtotal</dt>
+                <dd id="summary-subtotal">₹0.00</dd>
+              </div>
+              <div class="totals-row discount-row" id="summary-discount-row" hidden>
+                <dt>Discount <span class="tag-discount">INTERN10</span></dt>
+                <dd id="summary-discount">−₹0.00</dd>
+              </div>
+              <div class="totals-row">
+                <dt>Delivery <span class="muted small">(free ≥ ₹150)</span></dt>
+                <dd id="summary-delivery">₹0.00</dd>
+              </div>
+              <div class="totals-row grand-total-row">
+                <dt>Grand Total</dt>
+                <dd id="summary-total">₹0.00</dd>
+              </div>
+            </dl>
+
+            <button type="button" class="btn btn-primary btn-block" id="checkout-btn" disabled>
+              Proceed to Demo Checkout
+            </button>
+
+            <p class="demo-footnote">
+              Demonstration only. No real payment or card information is ever requested.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">Kala Desk</strong>
+        <p class="footer-copy">Built with vanilla HTML, CSS &amp; JavaScript for InternCircle FullStack Web Development — Project 05.</p>
+      </div>
+      <div class="footer-meta">
+        <span>Prices in INR (₹)</span>
+        <span aria-hidden="true">•</span>
+        <span>Cart persisted in <code>localStorage</code></span>
+        <span aria-hidden="true">•</span>
+        <span>Demo only — no transactions</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Checkout Bar (shown only when cart has items on small viewports) -->
+  <div class="mobile-cart-bar" id="mobile-cart-bar" hidden>
+    <div class="mobile-cart-bar-info">
+      <span id="mobile-bar-count">0 items</span>
+      <strong id="mobile-bar-total">₹0.00</strong>
+    </div>
+    <a href="#cart-section" class="btn btn-primary btn-sm">View Cart</a>
+  </div>
+
+  <!-- Product Quick-View Dialog -->
+  <dialog class="modal-dialog product-dialog" id="product-dialog" aria-labelledby="quickview-title">
+    <button type="button" class="dialog-close" data-close-dialog="product-dialog" aria-label="Close product details">×</button>
+    <div class="quickview-body" id="quickview-body">
+      <!-- Populated dynamically -->
+    </div>
+  </dialog>
+
+  <!-- Checkout Preview Dialog -->
+  <dialog class="modal-dialog checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-dialog-title">
+    <button type="button" class="dialog-close" data-close-dialog="checkout-dialog" aria-label="Close checkout preview">×</button>
+
+    <!-- View 1: Order Review -->
+    <div id="checkout-review-view">
+      <div class="dialog-header">
+        <p class="eyebrow">Order Preview</p>
+        <h2 id="checkout-dialog-title">Demo Checkout Summary</h2>
+      </div>
+
+      <div class="demo-banner" role="note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="16" x2="12" y2="12" />
+          <line x1="12" y1="8" x2="12.01" y2="8" />
+        </svg>
+        <p>
+          <strong>Demonstration Only — No Payment Taken.</strong> This preview summarizes your mock order. Please do not enter real personal or payment details; no card, UPI, or bank details are collected.
+        </p>
+      </div>
+
+      <div class="checkout-items-wrap">
+        <table class="checkout-table" aria-label="Order summary items">
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col" class="num-col">Qty</th>
+              <th scope="col" class="num-col">Amount</th>
+            </tr>
+          </thead>
+          <tbody id="checkout-tbody">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+
+      <dl class="totals-list checkout-totals">
+        <div class="totals-row">
+          <dt>Subtotal</dt>
+          <dd id="modal-subtotal">₹0.00</dd>
+        </div>
+        <div class="totals-row discount-row" id="modal-discount-row" hidden>
+          <dt>Discount (<span id="modal-promo-code">INTERN10</span>)</dt>
+          <dd id="modal-discount">−₹0.00</dd>
+        </div>
+        <div class="totals-row">
+          <dt>Delivery Fee</dt>
+          <dd id="modal-delivery">₹0.00</dd>
+        </div>
+        <div class="totals-row grand-total-row">
+          <dt>Total Payable (Demo)</dt>
+          <dd id="modal-total">₹0.00</dd>
+        </div>
+      </dl>
+
+      <form id="demo-checkout-form" class="demo-form">
+        <div class="form-grid">
+          <label class="field">
+            <span>Recipient Name <small class="muted">(optional demo)</small></span>
+            <input type="text" id="demo-name" placeholder="e.g. Aarav Mehta" maxlength="60" />
+          </label>
+          <label class="field">
+            <span>Delivery City <small class="muted">(optional demo)</small></span>
+            <input type="text" id="demo-city" placeholder="e.g. Bengaluru" maxlength="40" />
+          </label>
+        </div>
+
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-ghost" data-close-dialog="checkout-dialog">Back to Cart</button>
+          <button type="submit" class="btn btn-primary">Confirm Demo Order</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- View 2: Confirmation Receipt -->
+    <div id="checkout-success-view" hidden>
+      <div class="success-icon" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+      </div>
+      <p class="eyebrow center-text">Demo Receipt</p>
+      <h2 class="center-text">Mock Order Confirmed!</h2>
+      <p class="success-sub center-text" id="receipt-message">
+        Thanks for testing the Kala Desk demo checkout. No payment was charged.
+      </p>
+
+      <div class="receipt-card">
+        <div class="receipt-row">
+          <span>Reference ID</span>
+          <strong id="receipt-order-id">KD-2026-0000</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Items Ordered</span>
+          <strong id="receipt-item-count">0</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Total (Simulated)</span>
+          <strong id="receipt-total">₹0.00</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Status</span>
+          <span class="status-pill">Demo Completed</span>
+        </div>
+      </div>
+
+      <div class="dialog-actions center-actions">
+        <button type="button" class="btn btn-primary" id="continue-shopping-btn">Continue Shopping</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div class="toast-region" aria-live="polite" aria-atomic="true">
+    <div class="toast" id="toast" role="status" hidden></div>
+  </div>
+
+  <!-- Scripts (deferred in dependency order) -->
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

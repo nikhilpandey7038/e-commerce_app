@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Walnut Pen Tray">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f1ece3"/>
+      <stop offset="60%" stop-color="#e7e0d4"/>
+      <stop offset="100%" stop-color="#ddd5c7"/>
+    </linearGradient>
+    <radialGradient id="wallLight" cx="18%" cy="18%" r="72%">
+      <stop offset="0%" stop-color="#fffdf9" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#e5ddd0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="walnutOuter" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#7c5439"/>
+      <stop offset="50%" stop-color="#5e3c26"/>
+      <stop offset="100%" stop-color="#452a19"/>
+    </linearGradient>
+    <linearGradient id="walnutTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8b6144"/>
+      <stop offset="100%" stop-color="#614029"/>
+    </linearGradient>
+    <linearGradient id="walnutInner" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#3c2416"/>
+      <stop offset="40%" stop-color="#543622"/>
+      <stop offset="100%" stop-color="#6b472f"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ebd09a"/>
+      <stop offset="35%" stop-color="#c9a25e"/>
+      <stop offset="75%" stop-color="#9c783d"/>
+      <stop offset="100%" stop-color="#d8b97c"/>
+    </linearGradient>
+    <linearGradient id="penDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4d4a46"/>
+      <stop offset="45%" stop-color="#262422"/>
+      <stop offset="100%" stop-color="#191816"/>
+    </linearGradient>
+    <filter id="softShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="16"/>
+      <feOffset dx="10" dy="22"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.22"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="innerShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.035"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <rect width="800" height="800" fill="url(#wallLight)"/>
+
+  <!-- Ground cast shadow -->
+  <g transform="rotate(-14 400 420)">
+    <ellipse cx="424" cy="482" rx="285" ry="74" fill="#3a2f24" opacity="0.16" filter="url(#softShadow)"/>
+
+    <!-- Tray base (3D front wall) -->
+    <rect x="130" y="360" width="540" height="148" rx="34" fill="url(#walnutOuter)"/>
+    <!-- Wood grain highlights on front wall -->
+    <path d="M160 468 Q340 460 520 472 T650 466" stroke="#3a2213" stroke-width="2" fill="none" opacity="0.35"/>
+    <path d="M148 486 Q360 478 638 490" stroke="#8a6042" stroke-width="1.5" fill="none" opacity="0.28"/>
+
+    <!-- Tray top rim -->
+    <rect x="130" y="326" width="540" height="146" rx="34" fill="url(#walnutTop)"/>
+    <!-- Subtle bevel highlight -->
+    <rect x="132" y="328" width="536" height="142" rx="32" fill="none" stroke="#b38766" stroke-width="1.5" opacity="0.5"/>
+
+    <!-- Recessed interior groove -->
+    <rect x="160" y="352" width="480" height="94" rx="24" fill="url(#walnutInner)"/>
+    <!-- Inner edge grain -->
+    <path d="M180 398 Q360 390 540 404 T624 396" stroke="#2c190d" stroke-width="1.8" fill="none" opacity="0.32"/>
+    <path d="M174 420 Q400 412 618 424" stroke="#8d6245" stroke-width="1.2" fill="none" opacity="0.2"/>
+    <rect x="160" y="352" width="480" height="94" rx="24" fill="none" stroke="#2d1a0e" stroke-width="2" opacity="0.45"/>
+
+    <!-- Pen 1: Solid Brushed Brass -->
+    <g transform="translate(0, -10)">
+      <ellipse cx="406" cy="400" rx="194" ry="7" fill="#1d110a" opacity="0.42" filter="url(#innerShadow)"/>
+      <rect x="210" y="379" width="340" height="17" rx="8.5" fill="url(#brass)"/>
+      <!-- Clip -->
+      <rect x="242" y="374" width="76" height="4.5" rx="2" fill="#e6c88a"/>
+      <rect x="240" y="376" width="12" height="5" rx="1.5" fill="#9c783d"/>
+      <!-- Seam ring -->
+      <rect x="336" y="379" width="4" height="17" fill="#7c5e2c" opacity="0.65"/>
+      <!-- Tapered cone tip -->
+      <polygon points="550,379 594,387.5 550,396" fill="url(#brass)"/>
+      <polygon points="590,386.2 602,387.5 590,388.8" fill="#23201c"/>
+    </g>
+
+    <!-- Pen 2: Matte Charcoal & Brass Accent -->
+    <g transform="translate(18, 22) rotate(1.5 400 400)">
+      <ellipse cx="402" cy="402" rx="188" ry="6.5" fill="#1a1009" opacity="0.45" filter="url(#innerShadow)"/>
+      <rect x="212" y="382" width="322" height="16" rx="8" fill="url(#penDark)"/>
+      <!-- Brass trim band & clip -->
+      <rect x="326" y="382" width="10" height="16" fill="url(#brass)"/>
+      <rect x="244" y="377" width="68" height="4" rx="2" fill="url(#brass)"/>
+      <!-- End finial -->
+      <rect x="206" y="383" width="10" height="14" rx="4" fill="url(#brass)"/>
+      <!-- Tip -->
+      <polygon points="534,382 574,390 534,398" fill="url(#brass)"/>
+      <polygon points="570,388.7 581,390 570,391.3" fill="#1c1b18"/>
+    </g>
+  </g>
+
+  <rect width="800" height="800" filter="url(#grain)" pointer-events="none"/>
+</svg>

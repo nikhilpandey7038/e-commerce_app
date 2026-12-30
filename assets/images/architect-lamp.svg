@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Architect Desk Lamp">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ece6db"/>
+      <stop offset="72%" stop-color="#e3dcd0"/>
+      <stop offset="100%" stop-color="#dad2c4"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="56%" cy="54%" r="36%">
+      <stop offset="0%" stop-color="#ffdfa3" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#ffd58c" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#e3dcd0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="coneLight" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#fff2cb" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#ffd991" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="metalDark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#423f3c"/>
+      <stop offset="45%" stop-color="#2a2825"/>
+      <stop offset="100%" stop-color="#191816"/>
+    </linearGradient>
+    <linearGradient id="shadeGrad" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#4f4c47"/>
+      <stop offset="40%" stop-color="#2c2a27"/>
+      <stop offset="100%" stop-color="#171614"/>
+    </linearGradient>
+    <radialGradient id="brassJoint" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#f2dda9"/>
+      <stop offset="55%" stop-color="#c39a55"/>
+      <stop offset="100%" stop-color="#7c5d29"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.032"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <!-- Horizon subtle surface shift -->
+  <rect x="0" y="618" width="800" height="182" fill="#e5ded1"/>
+  <line x1="0" y1="618" x2="800" y2="618" stroke="#cfc6b6" stroke-width="1" opacity="0.5"/>
+
+  <!-- Warm ambient light pool -->
+  <ellipse cx="480" cy="645" rx="220" ry="44" fill="url(#lampGlow)"/>
+  <polygon points="442,296 590,342 662,650 320,650" fill="url(#coneLight)"/>
+
+  <!-- Base ground shadow -->
+  <ellipse cx="290" cy="662" rx="116" ry="18" fill="#2c241b" opacity="0.22" filter="url(#soft)"/>
+
+  <!-- Lamp Base -->
+  <ellipse cx="282" cy="648" rx="98" ry="16" fill="url(#metalDark)"/>
+  <rect x="184" y="632" width="196" height="16" fill="url(#metalDark)"/>
+  <ellipse cx="282" cy="632" rx="98" ry="16" fill="#3a3733"/>
+  <ellipse cx="282" cy="632" rx="26" ry="6" fill="url(#brassJoint)"/>
+
+  <!-- Lower Architect Arm -->
+  <line x1="274" y1="628" x2="188" y2="394" stroke="#252320" stroke-width="14" stroke-linecap="round"/>
+  <line x1="292" y1="626" x2="206" y2="392" stroke="#36332f" stroke-width="7" stroke-linecap="round"/>
+  <!-- Tension spring -->
+  <line x1="242" y1="598" x2="205" y2="495" stroke="#c39a55" stroke-width="4" stroke-dasharray="4 5"/>
+
+  <!-- Upper Architect Arm -->
+  <line x1="196" y1="392" x2="462" y2="212" stroke="#252320" stroke-width="13" stroke-linecap="round"/>
+  <line x1="208" y1="404" x2="470" y2="226" stroke="#3c3834" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Brass Joints -->
+  <circle cx="282" cy="626" r="14" fill="url(#brassJoint)"/>
+  <circle cx="198" cy="394" r="17" fill="url(#brassJoint)"/>
+  <circle cx="198" cy="394" r="6" fill="#292724"/>
+  <circle cx="468" cy="218" r="14" fill="url(#brassJoint)"/>
+
+  <!-- Shade Neck & Cap -->
+  <g transform="rotate(17 506 270)">
+    <rect x="478" y="182" width="44" height="58" rx="14" fill="url(#brassJoint)"/>
+    <!-- Dome Shade -->
+    <path d="M410 318 C410 232 454 214 500 214 C546 214 590 232 590 318 Z" fill="url(#shadeGrad)"/>
+    <!-- Bright interior rim -->
+    <ellipse cx="500" cy="318" rx="90" ry="20" fill="#ffe6b2"/>
+    <ellipse cx="500" cy="316" rx="34" ry="14" fill="#fffaf0"/>
+    <ellipse cx="500" cy="318" rx="90" ry="20" fill="none" stroke="#1b1a18" stroke-width="4"/>
+  </g>
+
+  <rect width="800" height="800" filter="url(#grain)" pointer-events="none"/>
+</svg>

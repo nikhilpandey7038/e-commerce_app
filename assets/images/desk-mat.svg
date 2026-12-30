@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Cork and Felt Desk Mat">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f1ece3"/>
+      <stop offset="100%" stop-color="#dfd7c9"/>
+    </linearGradient>
+    <radialGradient id="wallLight" cx="18%" cy="18%" r="72%">
+      <stop offset="0%" stop-color="#fffdf9" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#e5ddd0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="felt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5d5a56"/>
+      <stop offset="42%" stop-color="#45423e"/>
+      <stop offset="100%" stop-color="#2c2a27"/>
+    </linearGradient>
+    <linearGradient id="cork" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c9a279"/>
+      <stop offset="55%" stop-color="#b4895f"/>
+      <stop offset="100%" stop-color="#8d653f"/>
+    </linearGradient>
+    <linearGradient id="leather" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9e5a38"/>
+      <stop offset="50%" stop-color="#7c4226"/>
+      <stop offset="100%" stop-color="#552a16"/>
+    </linearGradient>
+    <filter id="matShadow" x="-25%" y="-35%" width="150%" height="180%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <rect width="800" height="800" fill="url(#wallLight)"/>
+
+  <g transform="rotate(-14 400 410)">
+    <!-- Soft ground shadow -->
+    <ellipse cx="412" cy="492" rx="284" ry="52" fill="#32281e" opacity="0.22" filter="url(#matShadow)"/>
+
+    <!-- Rolled mat cylinder body -->
+    <rect x="130" y="348" width="530" height="124" rx="62" fill="url(#felt)"/>
+
+    <!-- Leather strap around center -->
+    <rect x="376" y="344" width="48" height="132" rx="6" fill="url(#leather)"/>
+    <rect x="376" y="344" width="48" height="132" rx="6" fill="none" stroke="#3c1d0d" stroke-width="1.5" opacity="0.35"/>
+    <!-- Brass snap button -->
+    <circle cx="400" cy="410" r="9" fill="#d9b470"/>
+    <circle cx="400" cy="410" r="4" fill="#8b662d"/>
+
+    <!-- Subtle top highlight on felt -->
+    <path d="M168 370 Q395 362 618 370" stroke="#7d7973" stroke-width="3" fill="none" opacity="0.38"/>
+
+    <!-- Spiral Roll End (Right side showing cork & felt layers!) -->
+    <ellipse cx="602" cy="410" rx="58" ry="62" fill="url(#cork)"/>
+    <ellipse cx="602" cy="410" rx="52" ry="56" fill="none" stroke="#3a3733" stroke-width="7"/>
+    <ellipse cx="602" cy="410" rx="40" ry="44" fill="none" stroke="#997049" stroke-width="3.5"/>
+    <ellipse cx="602" cy="410" rx="31" ry="34" fill="none" stroke="#3a3733" stroke-width="6"/>
+    <ellipse cx="602" cy="410" rx="20" ry="22" fill="none" stroke="#a67c53" stroke-width="3"/>
+    <ellipse cx="602" cy="410" rx="11" ry="12" fill="#2e2b27"/>
+
+    <!-- Left rounded felt rim edge -->
+    <path d="M180 350 C122 350 122 470 180 470" fill="none" stroke="#77736c" stroke-width="2" opacity="0.35"/>
+  </g>
+
+  <rect width="800" height="800" filter="url(#grain)" pointer-events="none"/>
+</svg>
